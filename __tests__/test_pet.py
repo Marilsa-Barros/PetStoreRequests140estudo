@@ -17,7 +17,7 @@ pet_category_id = 1         # código da categoria
 pet_category_name = "dog"   # titulo da categoria
 pet_tag_id = 1              # código do rótulo
 pet_tag_name = "vacinado"   # titulo do rótulo
-pet_status = "available"    # status do animal
+
 
 # 2.2 funções / métodos
 
@@ -45,3 +45,68 @@ def test_post_pet():
     assert response_body['category']['name'] == pet_category_name
     assert response_body['tags'][0]['name'] == pet_tag_name
 
+def test_get_pet():
+    # configrua
+    # dado de entrada e saída / resultado esperado estão na seção de atributos antes das funções
+
+    # executa
+    response = requests.get(
+        url=f'{url}/{pet_id}',     # chama o endereço  do get/consulta passando o código do animal
+        headers=headers
+        # não tem  corpo mensagem /  body
+    )
+
+    # valida
+    response_body = response.json()
+
+    assert response.status_code == 200
+    assert response_body['name'] == pet_name
+    assert response_body['category']['id']  == pet_category_id
+    assert response_body['tags'][0]['id'] == pet_tag_id
+    assert response_body['status'] == 'available'
+
+
+def test_put_pet():
+    # configura
+    # dados de entrada vem de um arquivo json
+    pet = open('./fixtures/json/pet2.json')
+    data = json.loads(pet.read())
+    # dados de saída / resultado esperado vem dos atributos descritos antes das funções
+
+    # executa
+    response = requests.put(
+        url=url,
+        headers=headers,
+        data=json.dumps(data),
+        timeout=5
+    )
+
+    # valida
+    response_body = response.json()
+
+    assert response.status_code == 200
+    assert response_body['id']  == pet_id
+    assert response_body['name'] == pet_name  
+    assert response_body['category']['id']  == pet_category_id
+    assert response_body['category']['name'] == pet_category_name   
+    assert response_body['tags'][0]['id'] == pet_tag_id
+    assert response_body['tags'][0]['name'] == pet_tag_name
+    assert response_body['status'] == 'sold'
+
+def test_delete_pet():
+    # confugura
+    # dados de entrada e saída virão atributos
+
+    # executa
+    response = requests.delete(
+        url=f'{url}/{pet_id}',
+        headers=headers
+    )
+  
+    # valida
+    response_body = response.json()
+
+    assert response.status_code == 200
+    assert response_body['code'] == 200
+    assert response_body['type'] == 'unknown'
+    assert response_body['message'] == str(pet_id)
