@@ -1,0 +1,5 @@
+pet_id,category_id,category_name,pet_name,tags,status
+256692002,2,cat,Garfield,1-vacinado;2-vermifugado,available
+256692003,3,fish,Nemo,3-raro,available
+256692004,1,dog,Oggi,2-vermifugado,available
+256692005,4,passaro,Garibaldo,3-raro,available
